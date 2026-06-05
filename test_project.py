@@ -1,10 +1,31 @@
-def test_function_1():
-    ...
+import pytest
+from project import User, transaction_manager, conversion, validate_currency
 
+fakeuser = User(username="fake", home_currency="USD")
+info = {'USD': 1, 'AED': 3.6725, 'AFN': 63.33, 'ALL': 82.607, 'AMD': 377.3648, 'ANG': 1.79, 'AOA': 923.8203, 'ARS': 1452.25, 'AUD': 1.404, 'AWG': 1.79, 'AZN': 1.7008, 'BAM': 1.6824, 'BBD': 2.0, 'BDT': 122.3882, 'BGN': 1.626, 'BHD': 0.376, 'BIF': 2976.1913, 'BMD': 1.0, 'BND': 1.273, 'BOB': 6.9191, 'BRL': 5.165, 'BSD': 1.0, 'BTN': 92.0377, 'BWP': 13.7455, 'BYN': 2.9333, 'BZD': 2.0, 'CAD': 1.3577, 'CDF': 2162.0702, 'CHF': 0.7776, 'CLF': 0.02314, 'CLP': 914.5987, 'CNH': 6.8767, 'CNY': 6.8766, 'COP': 3753.088, 'CRC': 473.5386, 'CUP': 24.0, 'CVE': 94.8522, 'CZK': 20.9752, 'DJF': 177.721, 'DKK': 6.4177, 'DOP': 60.0268, 'DZD': 131.5049, 'EGP': 51.9772, 'ERN': 15.0, 'ETB': 154.768, 'EUR': 0.8602, 'FJD': 2.2042, 'FKP': 0.7443, 'FOK': 6.4178, 'GBP': 0.7444, 'GEL': 2.739, 'GGP': 0.7443, 'GHS': 10.8057, 'GIP': 0.7443, 'GMD': 74.1714, 'GNF': 8759.2973, 'GTQ': 7.6646, 'GYD': 209.2656, 'HKD': 7.8239, 'HNL': 26.4777, 'HRK': 6.4813, 'HTG': 131.0898, 'HUF': 332.4735, 'IDR': 16880.4416, 'ILS': 3.091, 'IMP': 0.7443, 'INR': 92.0376, 'IQD': 1308.387, 'IRR': 964161.6467, 'ISK': 124.4873, 'JEP': 0.7443, 'JMD': 156.5179, 'JOD': 0.709, 'JPY': 157.9017, 'KES': 129.3267, 'KGS': 87.436, 'KHR': 4028.0669, 'KID': 1.4042, 'KMF': 423.2008, 'KRW': 1472.8171, 'KWD': 0.307, 'KYD': 0.8333, 'KZT': 489.0744, 'LAK': 21511.7221, 'LBP': 89500.0, 'LKR': 310.6434, 'LRD': 182.9675, 'LSL': 16.2825, 'LYD': 6.3841, 'MAD': 9.3263, 'MDL': 17.2579, 'MGA': 4175.7823, 'MKD': 53.3823, 'MMK': 2100.0153, 'MNT': 3592.6445, 'MOP': 8.0591, 'MRU': 40.0524, 'MUR': 46.0428, 'MVR': 15.4669, 'MWK': 1741.6688, 'MXN': 17.5791, 'MYR': 3.9251, 'MZN': 63.6177, 'NAD': 16.2825, 'NGN': 1394.8201, 'NIO': 36.7696, 'NOK': 9.6099, 'NPR': 147.2603, 'NZD': 1.6868, 'OMR': 0.3845, 'PAB': 1.0, 'PEN': 3.4611, 'PGK': 4.3001, 'PHP': 59.0157, 'PKR': 279.7652, 'PLN': 3.6664, 'PYG': 6453.1222, 'QAR': 3.64, 'RON': 4.3761, 'RSD': 100.8711, 'RUB': 78.9015, 'RWF': 1461.2304, 'SAR': 3.75, 'SBD': 7.9385, 'SCR': 14.4062, 'SDG': 449.328, 'SEK': 9.155, 'SGD': 1.2731, 'SHP': 0.7443, 'SLE': 24.4351, 'SLL': 24435.1481, 'SOS': 570.13, 'SRD': 37.8036, 'SSP': 4590.8424, 'STN': 21.0754, 'SYP': 112.4324, 'SZL': 16.2825, 'THB': 31.5801, 'TJS': 9.4966, 'TMT': 3.5, 'TND': 2.9143, 'TOP': 2.3637, 'TRY': 44.1063, 'TTD': 6.7571, 'TVD': 1.4042, 'TWD': 31.7877, 'TZS': 2559.5955, 'UAH': 43.8942, 'UGX': 3715.3413, 'UYU': 40.0422, 'UZS': 12193.5938, 'VES': 438.205, 'VND': 26154.041, 'VUV': 119.0958, 'WST': 2.6969, 'XAF': 564.2677, 'XCD': 2.7, 'XCG': 1.79, 'XDR': 0.7306, 'XOF': 564.2677, 'XPF': 102.6518, 'YER': 238.6916, 'ZAR': 16.2817, 'ZMW': 19.3731, 'ZWG': 25.6213, 'ZWL': 25.6213}
 
-def test_function_2():
-    ...
+def test_transaction_manager():
+    assert transaction_manager(fakeuser,info,transaction_info="100 USD") == True
+    assert transaction_manager(fakeuser,info,transaction_info=" 100  CaD ") == True
+    assert transaction_manager(fakeuser,info,transaction_info=" 100 cad") == True
+    assert transaction_manager(fakeuser,info,transaction_info="100") == False
+    assert transaction_manager(fakeuser,info,transaction_info="100 JFJ") == False
+    assert transaction_manager(fakeuser,info,transaction_info="USD") == False
 
+def test_conversion():
+    assert conversion(info, to_convert="100 THB to USD") == "\n100 THB is 3.17 in USD\n"
+    assert conversion(info, to_convert="100 thb to USD") == "\n100 THB is 3.17 in USD\n"
+    assert conversion(info, to_convert="100 THB to usd") == "\n100 THB is 3.17 in USD\n"
+    assert conversion(info, to_convert="100 thb to CAD") == "\n100 THB is 4.30 in CAD\n"
+    assert conversion(info, to_convert="100") == False
 
-def test_function_n():
-    ...
+def test_validate_currency():
+    assert validate_currency(info, c="THB") == True
+    assert validate_currency(info, c="USD") == True
+    assert validate_currency(info, c="usd") == False
+    assert validate_currency(info, c="us") == False
+    assert validate_currency(info, c=" USD ") == False
+    assert validate_currency(info, c="") == False
+    assert validate_currency(info, c=" ") == False
+    assert validate_currency(info, c="r") == False
+    

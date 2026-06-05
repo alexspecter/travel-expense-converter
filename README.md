@@ -1,4 +1,18 @@
-    # Travel Budget App 
-    #### Video Demo:  <URL HERE>
-    #### Description:
-    TODO
+# Travel Transaction Recorder and Converter
+### CS50P Final Project
+#### Video Demo: [Video Demo](https://www.youtube.com/watch?v=Na_eOzGqSQ8)
+#### Description:
+This python program allows multiple users to record their transactions in any currency while they travel. First, the user creates an account and sets a home currency; which becomes the base currency for the user. Once the user has logged in (or a new account has been created) the program grabs up to date currency exchange rates from "exchangerate-api". This data is then used to convert each transaction into the user's home currency and record the total cost of all the transactions. Users can input a transaction they made in any currency by inputting `1` and then the amount and type of currency that was spent. This will then be converted into the user's home currency and shown to the user and then all data is recorded into the database within the user's history. Users can view their transaction history data by inputting `2` and export their data to a csv by inputting `3`. The program also allows the users to look up a rate for a specific currency by inputting `4` or viewing all current exchange rates by inputting `5`. The last thing the program can do is it can convert any amount in any currency into another currency specified by the user by inputting `6`.
+
+The program uses object oriented programming and sqlite3 to handle the creation of users and transactions. This architecture ensures all data is created and saved properly, and interactions between Python and the .db file are seamless. It made managing multiple users with multiple transactions much easier. It also future proofed the program; if there are more features that need to be implemented in the future, the infrastructure is in place. Using sqlite3 and a db file for storage is much easier to scale and easier to format than writing all the data to a csv and then reading from the csv. When designing the database schema, great effort was taken to ensure that it adhered to best practices, to ensure scalability and safety. The id attribute in the user table is instantiated and used to tie the users to the transactions. While the transactions could have been tied to the user's username; this method ensured that the database is structured to a professional standard and is robust, so it can scale along with the program if needed.
+
+**exchangerate-api** is used in this program to fetch up to date exchange rates. The program calls the API once automatically after the user logs in (or creates an account). The API fetches the data, which python then converts and stores into a dict object; which is then used by the program for the duration of the session. This is to ensure that there are no wasted API calls. For an app of this scale, this is appropriate because currency rates don't usually fluctuate heavily within an average session on the app (5-10min). Consequentally, users need to ensure that they input an API key into a .env file before launching the program. This was implemented to follow best practices of API Key usage. The program uses the library "python-dotenv" to load the key from the .env and insert the value into the program in a secure way.
+
+**project.py** is the main source code. It contains all the logic for the program; it calls the API, converts and uses the exchange rate data, handles user input, creates/writes data to the database and presents/exports the data for the users. **.env.example** is an example of the filetype and structure needed for the .env to ensure that your API key is loaded correctly into the program.
+
+#### How to get started:
+- Get an API key from: https://www.exchangerate-api.com and input it into a .env file
+- Create a virtual environment with: `python3 -m venv .venv `
+- Enter virtual environment with:  `source .venv/bin/activate`
+- Download all dependencies with: `pip install -r requirements.txt`
+- Run the program with: `python project.py`
